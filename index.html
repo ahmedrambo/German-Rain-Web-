@@ -467,7 +467,7 @@
     }
 
     .section-head {
-      margin-bottom: 42px;
+      margin-bottom: 34px;
     }
 
     .section-head .sub {
@@ -483,48 +483,153 @@
       font-weight: 900;
     }
 
+    /* كارتا التبديل بين التطبيقين */
+    .app-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .app-tab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .app-tab-card:hover {
+      border-color: rgba(242, 101, 34, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .app-tab-card.active {
+      background: linear-gradient(135deg, rgba(242, 101, 34, 0.18), rgba(255, 255, 255, 0.03));
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(242, 101, 34, 0.18);
+    }
+
+    .app-tab-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .app-tab-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-tab-card strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .app-tab-card span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .app-panel {
+      background: linear-gradient(145deg, rgba(242, 101, 34, 0.11) 0%, rgba(255, 255, 255, 0.02) 60%);
+      border: 1px solid rgba(242, 101, 34, 0.3);
+      border-radius: 28px;
+      padding: 32px;
+    }
+
+    .app-panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .app-panel-top h3 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .app-panel-top p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 580px;
+    }
+
     /* شبكة المميزات */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
     }
 
     .feature-card {
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
-      border-radius: 24px;
-      padding: 26px;
+      border-radius: 22px;
+      padding: 24px;
       transition: var(--transition);
     }
 
     .feature-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: rgba(242, 101, 34, 0.45);
       background: rgba(242, 101, 34, 0.04);
     }
 
     .f-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       background: var(--accent-soft);
       color: var(--accent);
       display: grid;
       place-items: center;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .feature-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       margin-bottom: 8px;
     }
 
     .feature-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+
+    .panel-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      color: #d4d4d8;
+      font-size: 0.88rem;
+    }
+
+    .panel-note strong {
+      color: var(--accent);
     }
 
     /* صندوق التحميل المباشر */
@@ -654,7 +759,7 @@
 
     /* التجاوب مع الموبايل */
     @media (max-width: 860px) {
-      .hero-grid {
+      .hero-grid, .app-tabs {
         grid-template-columns: 1fr;
         text-align: center;
       }
@@ -664,11 +769,14 @@
       .hero-actions, .meta-badges {
         justify-content: center;
       }
+      .app-tab-card {
+        text-align: right;
+      }
       nav {
         display: none;
       }
-      .download-box {
-        padding: 26px;
+      .download-box, .app-panel {
+        padding: 24px;
       }
     }
   </style>
@@ -681,8 +789,8 @@
   <!-- إشعار التحديث والتحميل -->
   <div class="update-notice" id="updateBanner">
     <div class="update-notice-inner">
-      <span><strong>إشعار التحديث (v1.0):</strong> النسخة الرسمية من <strong class="en-font">German Rain</strong> متاحة الآن للتحميل المباشر عبر MediaFire.</span>
-      <a href="https://www.mediafire.com/file/rtfod00w8c6we7p/German_Rain.apk/file" target="_blank" rel="noopener noreferrer">تحميل أحدث نسخة ←</a>
+      <span><strong>إشعار التحديث (v1.0):</strong> النسخة الرسمية من <strong class="en-font">German Rain</strong> و <strong class="en-font">German Voice</strong> متاحة الآن للتحميل المباشر عبر MediaFire.</span>
+      <a href="#download">اذهب للتحميل ←</a>
     </div>
   </div>
 
@@ -701,7 +809,7 @@
 
       <nav>
         <a href="#home" class="active">الرئيسية</a>
-        <a href="#features">المميزات</a>
+        <a href="#features">التطبيقات</a>
         <a href="#download">التحميل</a>
         <a href="#updates">التحديثات</a>
         <a href="#developer">المطور</a>
@@ -732,7 +840,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="https://www.mediafire.com/file/rtfod00w8c6we7p/German_Rain.apk/file" target="_blank" rel="noopener noreferrer" id="mainDownloadBtn" class="split-btn primary">
+          <a href="#download" class="split-btn primary">
             <span class="pill">تحميل APK مجاناً</span>
             <span class="circle">↓</span>
           </a>
@@ -794,37 +902,117 @@
     </div>
   </main>
 
-  <!-- قسم المميزات -->
+  <!-- قسم التطبيقات والمميزات (كارتين: تدوس على واحد يطلع محتواه) -->
   <section id="features">
     <div class="container">
       <div class="section-head reveal">
-        <span class="sub">لماذا GERMAN RAIN؟</span>
-        <h2>مصمم للتركيز الفعلي بعيداً عن التعقيد</h2>
+        <span class="sub">اختر التطبيق لعرض مميزاته</span>
+        <h2>German Rain أو German Voice</h2>
       </div>
 
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="f-icon">⚡</div>
-          <h3>يعمل بدون إنترنت (Offline)</h3>
-          <p>قاعدة بياناتك وكلماتك محفوظة محلياً على هاتفك لتراجع وتتعلم في أي وقت ومكان بدون استهلاك باقة.</p>
+      <div class="app-tabs reveal">
+        <button type="button" class="app-tab-card active" data-target="rain">
+          <div class="app-tab-icon">
+            <img src="https://i.ibb.co/7x3y68nq/1795040568944.jpg" alt="German Rain" />
+          </div>
+          <div>
+            <strong class="en-font">German Rain</strong>
+            <span>بدون إنترنت (أوفلاين) • مفردات وشادوينج ونطق</span>
+          </div>
+        </button>
+
+        <button type="button" class="app-tab-card" data-target="voice">
+          <div class="app-tab-icon">
+            <img src="https://i.ibb.co/JF0nCQz4/german-voice-icon-1024.png" alt="German Voice" />
+          </div>
+          <div>
+            <strong class="en-font">German Voice</strong>
+            <span>يحتاج إنترنت • كلمات وجمل وجرامر وكاميرا</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- محتوى German Rain -->
+      <div class="app-panel reveal" id="panel-rain">
+        <div class="app-panel-top">
+          <div>
+            <h3 class="en-font">German Rain — بدون إنترنت (Offline)</h3>
+            <p>أداة عملية وخفيفة لحفظ ومراجعة كلماتك الألمانية الخاصة، والتدرب على النطق وجمل الشادوينج أوفلاين.</p>
+          </div>
+          <a href="#download" class="split-btn primary" onclick="selectApp('rain')">
+            <span class="pill">تحميل German Rain</span>
+            <span class="circle">↓</span>
+          </a>
         </div>
 
-        <div class="feature-card reveal">
-          <div class="f-icon">➕</div>
-          <h3>إضافة كلماتك وتنظيمها</h3>
-          <p>أضف أي كلمة ألمانية جديدة تتعلمها مع معناها وأداتها، وابحث عنها في أجزاء من الثانية.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="f-icon">⚡</div>
+            <h3>يعمل بدون إنترنت (Offline)</h3>
+            <p>قاعدة بياناتك وكلماتك محفوظة محلياً على هاتفك لتراجع وتتعلم في أي وقت ومكان بدون استهلاك باقة.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">➕</div>
+            <h3>إضافة كلماتك وتنظيمها</h3>
+            <p>أضف أي كلمة ألمانية جديدة تتعلمها مع معناها وأداتها، وابحث عنها في أجزاء من الثانية.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">🎙️</div>
+            <h3>الاستماع وتدريب النطق</h3>
+            <p>استمع للنطق الألماني الواضح واختبر نطقك للكلمات والعبارات لتحسين مخارج الحروف باستمرار.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">🗣️</div>
+            <h3>قسم جمل الشادوينج</h3>
+            <p>تدرب على جمل ألمانية متدرجة لتعويد أذنك ولسانك على إيقاع اللغة وبناء الجملة الصحيحة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- محتوى German Voice -->
+      <div class="app-panel reveal" id="panel-voice" style="display: none;">
+        <div class="app-panel-top">
+          <div>
+            <h3 class="en-font">GERMAN VOICE — يحتاج إنترنت بالكامل</h3>
+            <p>تطبيق يساعدك على تعلّم اللغة الألمانية والتعامل مع المعلومات بالصوت، ومصمم ليكون سهل الاستخدام للمبصرين والمكفوفين وضعاف البصر (متوافق مع TalkBack).</p>
+          </div>
+          <a href="#download" class="split-btn primary" onclick="selectApp('voice')">
+            <span class="pill">تحميل German Voice</span>
+            <span class="circle">↓</span>
+          </a>
         </div>
 
-        <div class="feature-card reveal">
-          <div class="f-icon">🎙️</div>
-          <h3>الاستماع وتدريب النطق</h3>
-          <p>استمع للنطق الألماني الواضح واختبر نطقك للكلمات والعبارات لتحسين مخارج الحروف باستمرار.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="f-icon">🔤</div>
+            <h3>الكلمات</h3>
+            <p>التفاعل صوتيًا للتعرّف على الكلمات الألمانية ومعانيها ونطقها.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">💬</div>
+            <h3>الجمل</h3>
+            <p>التعبير عن المعنى بالعربية، ليتم فهم المقصود وتحويله إلى صياغة ألمانية مناسبة مع نطقها.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">📘</div>
+            <h3>الجرامر</h3>
+            <p>المساعدة في فهم قواعد اللغة الألمانية من خلال الشرح والأمثلة العملية، دون الادعاء بوجود منهج دراسي كامل ومتكامل من A1 إلى B2 حاليًا.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="f-icon">📷</div>
+            <h3>الكاميرا لفهم النصوص</h3>
+            <p>فهم النصوص عبر الكاميرا مع قارئ Google AI Mode لاستخراج الإجابة وقراءتها صوتيًا، والتحكم في سرعة القراءة وإعادة التشغيل ودعم TalkBack.</p>
+          </div>
         </div>
 
-        <div class="feature-card reveal">
-          <div class="f-icon">🗣️</div>
-          <h3>قسم جمل الشادوينج</h3>
-          <p>تدرب على جمل ألمانية متدرجة لتعويد أذنك ولسانك على إيقاع اللغة وبناء الجملة الصحيحة.</p>
+        <div class="panel-note">
+          <strong>كيف يعمل الذكاء الاصطناعي؟</strong> يعتمد التطبيق في مسار البحث والإجابات على Google AI Mode ويحتاج إلى إنترنت بالكامل؛ وهو ليس نموذج ذكاء اصطناعي مستقلًا ولا يحتوي حاليًا على قاعدة بيانات تمثل منهجًا كاملًا لكل مستويات الألمانية. الهدف: جعل تعلم الألمانية والوصول إلى المعلومات أسهل بالصوت مع تجربة قابلة للاستخدام من مختلف الأشخاص.
         </div>
       </div>
     </div>
@@ -835,15 +1023,15 @@
     <div class="container">
       <div class="download-box reveal">
         <div class="download-info">
-          <h3 class="en-font">Download German Rain (APK)</h3>
-          <p>
+          <h3 class="en-font" id="dlBoxTitle">Download German Rain (APK)</h3>
+          <p id="dlBoxDesc">
             احصل على أحدث نسخة رسمية من التطبيق مباشرة بصيغة APK عبر MediaFire. حجم خفيف، تثبيت سريع، وبدون أي اشتراكات أو قيود.
           </p>
         </div>
 
         <div>
           <a href="https://www.mediafire.com/file/rtfod00w8c6we7p/German_Rain.apk/file" target="_blank" rel="noopener noreferrer" id="boxDownloadBtn" class="split-btn primary">
-            <span class="pill">تنزيل مباشر — v1.0</span>
+            <span class="pill" id="boxDownloadText">تنزيل مباشر — v1.0</span>
             <span class="circle">↓</span>
           </a>
         </div>
@@ -905,7 +1093,7 @@
     </div>
   </footer>
 
-  <!-- جافاسكريبت للأنيميشن -->
+  <!-- جافاسكريبت للأنيميشن والتبديل بين الكارتين -->
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -916,6 +1104,44 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const downloadsMap = {
+      rain: {
+        title: 'Download German Rain (APK)',
+        desc: 'احصل على أحدث نسخة رسمية من German Rain (أوفلاين) مباشرة بصيغة APK عبر MediaFire. حجم خفيف، تثبيت سريع، وبدون أي اشتراكات أو قيود.',
+        btnText: 'تنزيل German Rain — v1.0',
+        href: 'https://www.mediafire.com/file/rtfod00w8c6we7p/German_Rain.apk/file'
+      },
+      voice: {
+        title: 'Download GERMAN VOICE (APK)',
+        desc: 'احصل على أحدث نسخة رسمية من GERMAN VOICE (يحتاج إنترنت بالكامل) مباشرة بصيغة APK عبر MediaFire مع دعم TalkBack.',
+        btnText: 'تنزيل German Voice — v1.0',
+        href: 'https://www.mediafire.com/file/iw5y4f5n59cw8d3/German+Voice.apk/file'
+      }
+    };
+
+    function selectApp(appKey) {
+      document.querySelectorAll('.app-tab-card').forEach((card) => {
+        card.classList.toggle('active', card.getAttribute('data-target') === appKey);
+      });
+
+      document.getElementById('panel-rain').style.display = appKey === 'rain' ? 'block' : 'none';
+      document.getElementById('panel-voice').style.display = appKey === 'voice' ? 'block' : 'none';
+
+      const dl = downloadsMap[appKey];
+      if (dl) {
+        document.getElementById('dlBoxTitle').textContent = dl.title;
+        document.getElementById('dlBoxDesc').textContent = dl.desc;
+        document.getElementById('boxDownloadText').textContent = dl.btnText;
+        document.getElementById('boxDownloadBtn').setAttribute('href', dl.href);
+      }
+    }
+
+    document.querySelectorAll('.app-tab-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectApp(card.getAttribute('data-target'));
+      });
+    });
   </script>
 </body>
 </html>
